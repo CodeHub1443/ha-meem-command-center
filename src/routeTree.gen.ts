@@ -9,8 +9,68 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TwinRouteImport } from './routes/twin'
+import { Route as QualityRouteImport } from './routes/quality'
+import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as MaterialsRouteImport } from './routes/materials'
+import { Route as MachinesRouteImport } from './routes/machines'
+import { Route as LinesRouteImport } from './routes/lines'
+import { Route as ForecastRouteImport } from './routes/forecast'
+import { Route as ExecutionRouteImport } from './routes/execution'
+import { Route as BottlenecksRouteImport } from './routes/bottlenecks'
+import { Route as BalancingRouteImport } from './routes/balancing'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TwinRoute = TwinRouteImport.update({
+  id: '/twin',
+  path: '/twin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QualityRoute = QualityRouteImport.update({
+  id: '/quality',
+  path: '/quality',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdersRoute = OrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaterialsRoute = MaterialsRouteImport.update({
+  id: '/materials',
+  path: '/materials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MachinesRoute = MachinesRouteImport.update({
+  id: '/machines',
+  path: '/machines',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LinesRoute = LinesRouteImport.update({
+  id: '/lines',
+  path: '/lines',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForecastRoute = ForecastRouteImport.update({
+  id: '/forecast',
+  path: '/forecast',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExecutionRoute = ExecutionRouteImport.update({
+  id: '/execution',
+  path: '/execution',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BottlenecksRoute = BottlenecksRouteImport.update({
+  id: '/bottlenecks',
+  path: '/bottlenecks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BalancingRoute = BalancingRouteImport.update({
+  id: '/balancing',
+  path: '/balancing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +79,172 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/balancing': typeof BalancingRoute
+  '/bottlenecks': typeof BottlenecksRoute
+  '/execution': typeof ExecutionRoute
+  '/forecast': typeof ForecastRoute
+  '/lines': typeof LinesRoute
+  '/machines': typeof MachinesRoute
+  '/materials': typeof MaterialsRoute
+  '/orders': typeof OrdersRoute
+  '/quality': typeof QualityRoute
+  '/twin': typeof TwinRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/balancing': typeof BalancingRoute
+  '/bottlenecks': typeof BottlenecksRoute
+  '/execution': typeof ExecutionRoute
+  '/forecast': typeof ForecastRoute
+  '/lines': typeof LinesRoute
+  '/machines': typeof MachinesRoute
+  '/materials': typeof MaterialsRoute
+  '/orders': typeof OrdersRoute
+  '/quality': typeof QualityRoute
+  '/twin': typeof TwinRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/balancing': typeof BalancingRoute
+  '/bottlenecks': typeof BottlenecksRoute
+  '/execution': typeof ExecutionRoute
+  '/forecast': typeof ForecastRoute
+  '/lines': typeof LinesRoute
+  '/machines': typeof MachinesRoute
+  '/materials': typeof MaterialsRoute
+  '/orders': typeof OrdersRoute
+  '/quality': typeof QualityRoute
+  '/twin': typeof TwinRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/balancing'
+    | '/bottlenecks'
+    | '/execution'
+    | '/forecast'
+    | '/lines'
+    | '/machines'
+    | '/materials'
+    | '/orders'
+    | '/quality'
+    | '/twin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/balancing'
+    | '/bottlenecks'
+    | '/execution'
+    | '/forecast'
+    | '/lines'
+    | '/machines'
+    | '/materials'
+    | '/orders'
+    | '/quality'
+    | '/twin'
+  id:
+    | '__root__'
+    | '/'
+    | '/balancing'
+    | '/bottlenecks'
+    | '/execution'
+    | '/forecast'
+    | '/lines'
+    | '/machines'
+    | '/materials'
+    | '/orders'
+    | '/quality'
+    | '/twin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BalancingRoute: typeof BalancingRoute
+  BottlenecksRoute: typeof BottlenecksRoute
+  ExecutionRoute: typeof ExecutionRoute
+  ForecastRoute: typeof ForecastRoute
+  LinesRoute: typeof LinesRoute
+  MachinesRoute: typeof MachinesRoute
+  MaterialsRoute: typeof MaterialsRoute
+  OrdersRoute: typeof OrdersRoute
+  QualityRoute: typeof QualityRoute
+  TwinRoute: typeof TwinRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/twin': {
+      id: '/twin'
+      path: '/twin'
+      fullPath: '/twin'
+      preLoaderRoute: typeof TwinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quality': {
+      id: '/quality'
+      path: '/quality'
+      fullPath: '/quality'
+      preLoaderRoute: typeof QualityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orders': {
+      id: '/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof OrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/materials': {
+      id: '/materials'
+      path: '/materials'
+      fullPath: '/materials'
+      preLoaderRoute: typeof MaterialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/machines': {
+      id: '/machines'
+      path: '/machines'
+      fullPath: '/machines'
+      preLoaderRoute: typeof MachinesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lines': {
+      id: '/lines'
+      path: '/lines'
+      fullPath: '/lines'
+      preLoaderRoute: typeof LinesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forecast': {
+      id: '/forecast'
+      path: '/forecast'
+      fullPath: '/forecast'
+      preLoaderRoute: typeof ForecastRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/execution': {
+      id: '/execution'
+      path: '/execution'
+      fullPath: '/execution'
+      preLoaderRoute: typeof ExecutionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bottlenecks': {
+      id: '/bottlenecks'
+      path: '/bottlenecks'
+      fullPath: '/bottlenecks'
+      preLoaderRoute: typeof BottlenecksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/balancing': {
+      id: '/balancing'
+      path: '/balancing'
+      fullPath: '/balancing'
+      preLoaderRoute: typeof BalancingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,17 +257,17 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BalancingRoute: BalancingRoute,
+  BottlenecksRoute: BottlenecksRoute,
+  ExecutionRoute: ExecutionRoute,
+  ForecastRoute: ForecastRoute,
+  LinesRoute: LinesRoute,
+  MachinesRoute: MachinesRoute,
+  MaterialsRoute: MaterialsRoute,
+  OrdersRoute: OrdersRoute,
+  QualityRoute: QualityRoute,
+  TwinRoute: TwinRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
