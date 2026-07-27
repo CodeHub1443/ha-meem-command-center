@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TwinRouteImport } from './routes/twin'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as QualityRouteImport } from './routes/quality'
+import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as MaterialsRouteImport } from './routes/materials'
 import { Route as MachinesRouteImport } from './routes/machines'
@@ -35,6 +36,11 @@ const ReportsRoute = ReportsRouteImport.update({
 const QualityRoute = QualityRouteImport.update({
   id: '/quality',
   path: '/quality',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlannerRoute = PlannerRouteImport.update({
+  id: '/planner',
+  path: '/planner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrdersRoute = OrdersRouteImport.update({
@@ -93,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/machines': typeof MachinesRoute
   '/materials': typeof MaterialsRoute
   '/orders': typeof OrdersRoute
+  '/planner': typeof PlannerRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
   '/twin': typeof TwinRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByTo {
   '/machines': typeof MachinesRoute
   '/materials': typeof MaterialsRoute
   '/orders': typeof OrdersRoute
+  '/planner': typeof PlannerRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
   '/twin': typeof TwinRoute
@@ -122,6 +130,7 @@ export interface FileRoutesById {
   '/machines': typeof MachinesRoute
   '/materials': typeof MaterialsRoute
   '/orders': typeof OrdersRoute
+  '/planner': typeof PlannerRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
   '/twin': typeof TwinRoute
@@ -138,6 +147,7 @@ export interface FileRouteTypes {
     | '/machines'
     | '/materials'
     | '/orders'
+    | '/planner'
     | '/quality'
     | '/reports'
     | '/twin'
@@ -152,6 +162,7 @@ export interface FileRouteTypes {
     | '/machines'
     | '/materials'
     | '/orders'
+    | '/planner'
     | '/quality'
     | '/reports'
     | '/twin'
@@ -166,6 +177,7 @@ export interface FileRouteTypes {
     | '/machines'
     | '/materials'
     | '/orders'
+    | '/planner'
     | '/quality'
     | '/reports'
     | '/twin'
@@ -181,6 +193,7 @@ export interface RootRouteChildren {
   MachinesRoute: typeof MachinesRoute
   MaterialsRoute: typeof MaterialsRoute
   OrdersRoute: typeof OrdersRoute
+  PlannerRoute: typeof PlannerRoute
   QualityRoute: typeof QualityRoute
   ReportsRoute: typeof ReportsRoute
   TwinRoute: typeof TwinRoute
@@ -207,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: '/quality'
       fullPath: '/quality'
       preLoaderRoute: typeof QualityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planner': {
+      id: '/planner'
+      path: '/planner'
+      fullPath: '/planner'
+      preLoaderRoute: typeof PlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/orders': {
@@ -285,6 +305,7 @@ const rootRouteChildren: RootRouteChildren = {
   MachinesRoute: MachinesRoute,
   MaterialsRoute: MaterialsRoute,
   OrdersRoute: OrdersRoute,
+  PlannerRoute: PlannerRoute,
   QualityRoute: QualityRoute,
   ReportsRoute: ReportsRoute,
   TwinRoute: TwinRoute,
