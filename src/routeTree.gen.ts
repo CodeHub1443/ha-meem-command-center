@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TwinRouteImport } from './routes/twin'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as QualityRouteImport } from './routes/quality'
 import { Route as PlannerRouteImport } from './routes/planner'
@@ -26,6 +27,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const TwinRoute = TwinRouteImport.update({
   id: '/twin',
   path: '/twin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReportsRoute = ReportsRouteImport.update({
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/planner': typeof PlannerRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
   '/twin': typeof TwinRoute
 }
 export interface FileRoutesByTo {
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/planner': typeof PlannerRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
   '/twin': typeof TwinRoute
 }
 export interface FileRoutesById {
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/planner': typeof PlannerRoute
   '/quality': typeof QualityRoute
   '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
   '/twin': typeof TwinRoute
 }
 export interface FileRouteTypes {
@@ -150,6 +159,7 @@ export interface FileRouteTypes {
     | '/planner'
     | '/quality'
     | '/reports'
+    | '/settings'
     | '/twin'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -165,6 +175,7 @@ export interface FileRouteTypes {
     | '/planner'
     | '/quality'
     | '/reports'
+    | '/settings'
     | '/twin'
   id:
     | '__root__'
@@ -180,6 +191,7 @@ export interface FileRouteTypes {
     | '/planner'
     | '/quality'
     | '/reports'
+    | '/settings'
     | '/twin'
   fileRoutesById: FileRoutesById
 }
@@ -196,6 +208,7 @@ export interface RootRouteChildren {
   PlannerRoute: typeof PlannerRoute
   QualityRoute: typeof QualityRoute
   ReportsRoute: typeof ReportsRoute
+  SettingsRoute: typeof SettingsRoute
   TwinRoute: typeof TwinRoute
 }
 
@@ -206,6 +219,13 @@ declare module '@tanstack/react-router' {
       path: '/twin'
       fullPath: '/twin'
       preLoaderRoute: typeof TwinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reports': {
@@ -308,6 +328,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlannerRoute: PlannerRoute,
   QualityRoute: QualityRoute,
   ReportsRoute: ReportsRoute,
+  SettingsRoute: SettingsRoute,
   TwinRoute: TwinRoute,
 }
 export const routeTree = rootRouteImport
