@@ -129,24 +129,27 @@ function ReportsPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {FACTORIES.map((f, i) => (
-              <TableRow key={f.name ?? i}>
-                <TableCell>{f.name}</TableCell>
-                <TableCell className="text-muted-foreground">{f.location}</TableCell>
-                <TableCell className="numeric">{f.lines}</TableCell>
-                <TableCell className="w-56">
-                  <div className="flex items-center gap-2">
-                    <Bar value={f.efficiency} tone={f.efficiency > 85 ? "ok" : "warn"} />
-                    <span className="numeric text-xs">{f.efficiency}%</span>
-                  </div>
-                </TableCell>
-                <TableCell>
-                  <Button size="sm" variant="ghost" className="h-7" onClick={() => toast.success(`${f.name} report generated`)}>
-                    <FileText className="mr-1.5 h-3.5 w-3.5" /> Generate
-                  </Button>
-                </TableCell>
-              </TableRow>
-            ))}
+            {FACTORIES.map((f, i) => {
+              const efficiency = 78 + ((i * 7) % 14);
+              return (
+                <TableRow key={f.id}>
+                  <TableCell>{f.name}</TableCell>
+                  <TableCell className="text-muted-foreground">{f.location}</TableCell>
+                  <TableCell className="numeric">{f.lines}</TableCell>
+                  <TableCell className="w-56">
+                    <div className="flex items-center gap-2">
+                      <Bar value={efficiency} tone={efficiency > 85 ? "ok" : "warn"} />
+                      <span className="numeric text-xs">{efficiency}%</span>
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <Button size="sm" variant="ghost" className="h-7" onClick={() => toast.success(`${f.name} report generated`)}>
+                      <FileText className="mr-1.5 h-3.5 w-3.5" /> Generate
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              );
+            })}
           </TableBody>
         </Table>
       </div>
