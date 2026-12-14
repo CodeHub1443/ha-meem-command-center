@@ -10,7 +10,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { FactoryProvider } from "@/lib/factory-store";
 import { AppShell } from "@/components/hameem/AppShell";
 import { Toaster } from "@/components/ui/sonner";
@@ -41,7 +40,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    console.error(error);
   }, [error]);
 
   return (
@@ -80,13 +79,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#0B0F14" },
       { title: "Ha-Meem OS — AI Production Command Center" },
       {
         name: "description",
         content:
           "AI-powered manufacturing execution command center for Ha-Meem Group: mission board, digital factory twin, line balancing and live production forecasting.",
       },
-      { name: "author", content: "Ha-Meem Group" },
+      { name: "author", content: "Tanvir Tabassum · TDI" },
       { property: "og:title", content: "Ha-Meem OS — AI Production Command Center" },
       {
         property: "og:description",
@@ -103,7 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -120,6 +120,9 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <div role="note" aria-label="Demo with simulated data" style={{ position: "fixed", left: "50%", bottom: 10, transform: "translateX(-50%)", zIndex: 2147483000, pointerEvents: "none", padding: "4px 10px", borderRadius: 999, background: "rgba(10,12,16,.72)", border: "1px solid rgba(255,255,255,.14)", color: "rgba(255,255,255,.78)", font: "600 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace", letterSpacing: ".12em", backdropFilter: "blur(6px)" }}>
+          DEMO · SIMULATED DATA
+        </div>
         <Scripts />
       </body>
     </html>
